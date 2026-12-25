@@ -2,11 +2,13 @@
 
 ## One step
 
-In the `ev-platform` folder:
+In the `ev-platform` folder, on Ubuntu, Debian or Linux Mint:
 
 ```
-npm run quickstart
+bash install.sh
 ```
+
+It installs PostgreSQL and Redis if you do not have them, and asks for your computer password for that. On other systems use [Docker](#before-the-first-run) and `npm run quickstart`.
 
 The first run takes a few minutes. It is finished when these addresses appear; keep the window open:
 
