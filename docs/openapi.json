@@ -1,0 +1,4562 @@
+{
+ "openapi": "3.0.0",
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "operationId": "HealthController_health",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "Up, with a working database",
+    "tags": [
+     "System"
+    ]
+   }
+  },
+  "/api/v1/config": {
+   "get": {
+    "operationId": "ConfigController_get",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "Limits and defaults for the app and the portal",
+    "tags": [
+     "System"
+    ]
+   }
+  },
+  "/api/v1/auth/otp/request": {
+   "post": {
+    "operationId": "AuthController_request",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OtpRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "Send a login code by SMS",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/v1/auth/otp/verify": {
+   "post": {
+    "operationId": "AuthController_verify",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "required": true,
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OtpVerify"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "Log in with the code; creates the account on first use",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/v1/auth/admin/login": {
+   "post": {
+    "operationId": "AuthController_admin",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "required": true,
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdminLogin"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "Admin and super admin login",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/v1/auth/refresh": {
+   "post": {
+    "operationId": "AuthController_refresh",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RefreshRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "Swap a refresh token for new tokens",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "operationId": "AuthController_logout",
+    "parameters": [],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "End this login",
+    "tags": [
+     "Auth"
+    ]
+   }
+  },
+  "/api/v1/users/me": {
+   "get": {
+    "operationId": "UsersController_me",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My profile",
+    "tags": [
+     "Users"
+    ]
+   },
+   "patch": {
+    "operationId": "UsersController_update",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change my profile",
+    "tags": [
+     "Users"
+    ]
+   }
+  },
+  "/api/v1/brands": {
+   "get": {
+    "operationId": "VehiclesController_brands",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "EV brands with their models",
+    "tags": [
+     "Vehicles"
+    ]
+   }
+  },
+  "/api/v1/brands/models": {
+   "post": {
+    "operationId": "VehiclesController_addModel",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewModel"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add an EV model (and its brand)",
+    "tags": [
+     "Vehicles"
+    ]
+   }
+  },
+  "/api/v1/vehicles": {
+   "get": {
+    "operationId": "VehiclesController_list",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My vehicles",
+    "tags": [
+     "Vehicles"
+    ]
+   },
+   "post": {
+    "operationId": "VehiclesController_add",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewVehicle"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add a vehicle; the first one becomes the default",
+    "tags": [
+     "Vehicles"
+    ]
+   }
+  },
+  "/api/v1/vehicles/{id}/default": {
+   "post": {
+    "operationId": "VehiclesController_makeDefault",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Use this vehicle by default",
+    "tags": [
+     "Vehicles"
+    ]
+   }
+  },
+  "/api/v1/vehicles/{id}": {
+   "delete": {
+    "operationId": "VehiclesController_remove",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Remove a vehicle; its charging history stays",
+    "tags": [
+     "Vehicles"
+    ]
+   }
+  },
+  "/api/v1/stations": {
+   "get": {
+    "operationId": "StationsController_search",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     },
+     {
+      "name": "latitude",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 12.9716,
+       "type": "number"
+      }
+     },
+     {
+      "name": "longitude",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 77.5946,
+       "type": "number"
+      }
+     },
+     {
+      "name": "radiusKm",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 10,
+       "type": "number"
+      }
+     },
+     {
+      "name": "q",
+      "required": false,
+      "in": "query",
+      "description": "City, area, station name or PIN code",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "current",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "AC",
+        "DC"
+       ]
+      }
+     },
+     {
+      "name": "connectorType",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "CCS2",
+        "CHADEMO",
+        "TYPE2",
+        "GBT",
+        "BHARAT_AC001",
+        "BHARAT_DC001",
+        "LECCS"
+       ]
+      }
+     },
+     {
+      "name": "modelId",
+      "required": false,
+      "in": "query",
+      "description": "Only connectors that fit this vehicle",
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "name": "minPowerW",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 30000,
+       "type": "number"
+      }
+     },
+     {
+      "name": "maxRatePaise",
+      "required": false,
+      "in": "query",
+      "description": "Highest price per kWh in paise, before GST",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "availableOnly",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      }
+     },
+     {
+      "name": "amenities",
+      "required": false,
+      "in": "query",
+      "description": "All of these, separated by commas",
+      "schema": {
+       "example": "cafe,washroom",
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "required": false,
+      "in": "query",
+      "description": "price: cheapest first; power: fastest first",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "distance",
+        "price",
+        "power"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "Find charging stations",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/stations/{id}": {
+   "get": {
+    "operationId": "StationsController_get",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "One station with its connectors and reviews",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/stations/{id}/favourite": {
+   "put": {
+    "operationId": "StationsController_favourite",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Save a station",
+    "tags": [
+     "Stations"
+    ]
+   },
+   "delete": {
+    "operationId": "StationsController_unfavourite",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Remove a saved station",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/users/me/favourites": {
+   "get": {
+    "operationId": "StationsController_favourites",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My saved stations",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/stations/{id}/review": {
+   "put": {
+    "operationId": "StationsController_review",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewReview"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Rate a station you have charged at",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/admin/stations": {
+   "get": {
+    "operationId": "StationsController_mine",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Stations I manage",
+    "tags": [
+     "Stations"
+    ]
+   },
+   "post": {
+    "operationId": "StationsController_create",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewStation"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add a station",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/admin/stations/{id}": {
+   "patch": {
+    "operationId": "StationsController_update",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StationUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change or deactivate a station",
+    "tags": [
+     "Stations"
+    ]
+   },
+   "get": {
+    "operationId": "BackofficeController_station",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "One of my stations with chargers, connectors and price history",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/stations/{id}/chargers": {
+   "post": {
+    "operationId": "StationsController_addCharger",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewCharger"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add a charger; its connection key is shown once",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/admin/chargers/{id}": {
+   "patch": {
+    "operationId": "StationsController_updateCharger",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChargerUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Maintenance mode, deactivate",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/admin/chargers/{id}/connectors": {
+   "post": {
+    "operationId": "StationsController_addConnector",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewConnector"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add a connector",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/admin/stations/{id}/prices": {
+   "post": {
+    "operationId": "StationsController_setPrice",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewPrice"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Set a new price; running sessions keep the old one",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/admin/prices/{id}": {
+   "delete": {
+    "operationId": "StationsController_endPrice",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "End a time-of-day price; the normal price applies again",
+    "tags": [
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/bookings": {
+   "post": {
+    "operationId": "BookingsController_create",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewBooking"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Reserve a connector for a time slot",
+    "tags": [
+     "Bookings"
+    ]
+   },
+   "get": {
+    "operationId": "BookingsController_list",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My bookings",
+    "tags": [
+     "Bookings"
+    ]
+   }
+  },
+  "/api/v1/bookings/taken": {
+   "get": {
+    "operationId": "BookingsController_taken",
+    "parameters": [
+     {
+      "name": "connectorId",
+      "required": true,
+      "in": "query",
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Times already booked on a connector, without names",
+    "tags": [
+     "Bookings"
+    ]
+   }
+  },
+  "/api/v1/bookings/{id}/cancel": {
+   "post": {
+    "operationId": "BookingsController_cancel",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Cancel a booking",
+    "tags": [
+     "Bookings"
+    ]
+   }
+  },
+  "/api/v1/sessions": {
+   "post": {
+    "operationId": "SessionsController_start",
+    "parameters": [
+     {
+      "name": "Idempotency-Key",
+      "required": true,
+      "in": "header",
+      "description": "New random value per attempt; repeat it when retrying",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StartSession"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Start charging. STARTING until the charger confirms, then ACTIVE",
+    "tags": [
+     "Charging sessions"
+    ]
+   },
+   "get": {
+    "operationId": "SessionsController_list",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My charging history",
+    "tags": [
+     "Charging sessions"
+    ]
+   }
+  },
+  "/api/v1/sessions/{id}": {
+   "get": {
+    "operationId": "SessionsController_one",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "One session, live while charging",
+    "tags": [
+     "Charging sessions"
+    ]
+   }
+  },
+  "/api/v1/sessions/{id}/stop": {
+   "post": {
+    "operationId": "SessionsController_stop",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Stop charging. STOPPING until the charger confirms",
+    "tags": [
+     "Charging sessions"
+    ]
+   }
+  },
+  "/api/v1/admin/sessions": {
+   "get": {
+    "operationId": "SessionsController_admin",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Open and recent sessions at my stations",
+    "tags": [
+     "Charging sessions"
+    ]
+   }
+  },
+  "/api/v1/admin/sessions/{id}/events": {
+   "get": {
+    "operationId": "SessionsController_events",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Event log of a session",
+    "tags": [
+     "Charging sessions"
+    ]
+   }
+  },
+  "/api/v1/admin/sessions/{id}/stop": {
+   "post": {
+    "operationId": "SessionsController_adminStop",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Stop a session remotely",
+    "tags": [
+     "Charging sessions"
+    ]
+   }
+  },
+  "/api/v1/admin/sessions/{id}/resolve": {
+   "post": {
+    "operationId": "SessionsController_resolve",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Resolve"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Settle a session that needs a review",
+    "tags": [
+     "Charging sessions"
+    ]
+   }
+  },
+  "/api/v1/wallet": {
+   "get": {
+    "operationId": "WalletController_get",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Balance; held is reserved by running sessions",
+    "tags": [
+     "Wallet"
+    ]
+   }
+  },
+  "/api/v1/wallet/transactions": {
+   "get": {
+    "operationId": "WalletController_list",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Wallet statement, newest first",
+    "tags": [
+     "Wallet"
+    ]
+   }
+  },
+  "/api/v1/payments/gateways": {
+   "get": {
+    "operationId": "PaymentsController_names",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Gateways that are set up",
+    "tags": [
+     "Payments"
+    ]
+   }
+  },
+  "/api/v1/payments/topups": {
+   "post": {
+    "operationId": "PaymentsController_topUp",
+    "parameters": [
+     {
+      "name": "Idempotency-Key",
+      "required": true,
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TopUp"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Start adding money; returns what the checkout needs",
+    "tags": [
+     "Payments"
+    ]
+   }
+  },
+  "/api/v1/payments/{id}/verify": {
+   "post": {
+    "operationId": "PaymentsController_verify",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Verify"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "After checkout: confirm with the gateway and credit the wallet",
+    "tags": [
+     "Payments"
+    ]
+   }
+  },
+  "/api/v1/payments": {
+   "get": {
+    "operationId": "PaymentsController_list",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My payments",
+    "tags": [
+     "Payments"
+    ]
+   }
+  },
+  "/api/v1/payments/webhooks/{gateway}": {
+   "post": {
+    "operationId": "PaymentsController_webhook",
+    "parameters": [
+     {
+      "name": "gateway",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "Called by the payment gateway",
+    "tags": [
+     "Payments"
+    ]
+   }
+  },
+  "/api/v1/invoices": {
+   "get": {
+    "operationId": "InvoicesController_list",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My invoices and credit notes",
+    "tags": [
+     "Invoices"
+    ]
+   }
+  },
+  "/api/v1/invoices/{id}": {
+   "get": {
+    "operationId": "InvoicesController_one",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "One invoice",
+    "tags": [
+     "Invoices"
+    ]
+   }
+  },
+  "/api/v1/invoices/{id}/pdf": {
+   "get": {
+    "operationId": "InvoicesController_pdf",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Download as PDF",
+    "tags": [
+     "Invoices"
+    ]
+   }
+  },
+  "/api/v1/support/tickets": {
+   "post": {
+    "operationId": "SupportController_create",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewTicket"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Open a ticket",
+    "tags": [
+     "Support and refunds"
+    ]
+   },
+   "get": {
+    "operationId": "SupportController_mine",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My tickets",
+    "tags": [
+     "Support and refunds"
+    ]
+   }
+  },
+  "/api/v1/support/tickets/{id}/messages": {
+   "get": {
+    "operationId": "SupportController_messages",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Conversation of a ticket",
+    "tags": [
+     "Support and refunds"
+    ]
+   },
+   "post": {
+    "operationId": "SupportController_reply",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Message"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Reply",
+    "tags": [
+     "Support and refunds"
+    ]
+   }
+  },
+  "/api/v1/admin/tickets": {
+   "get": {
+    "operationId": "SupportController_all",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Tickets I can work on",
+    "tags": [
+     "Support and refunds"
+    ]
+   }
+  },
+  "/api/v1/admin/tickets/{id}": {
+   "patch": {
+    "operationId": "SupportController_update",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TicketUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Assign, prioritise, resolve",
+    "tags": [
+     "Support and refunds"
+    ]
+   }
+  },
+  "/api/v1/refunds": {
+   "post": {
+    "operationId": "SupportController_ask",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewRefund"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Ask for a refund of a charging session",
+    "tags": [
+     "Support and refunds"
+    ]
+   },
+   "get": {
+    "operationId": "SupportController_refunds",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My refund requests",
+    "tags": [
+     "Support and refunds"
+    ]
+   }
+  },
+  "/api/v1/admin/refunds": {
+   "get": {
+    "operationId": "SupportController_requests",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Refund requests at my stations",
+    "tags": [
+     "Support and refunds"
+    ]
+   }
+  },
+  "/api/v1/admin/refunds/{id}/decide": {
+   "post": {
+    "operationId": "SupportController_decide",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Decision"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Approve (wallet credit and credit note) or reject",
+    "tags": [
+     "Support and refunds"
+    ]
+   }
+  },
+  "/api/v1/admin/dashboard": {
+   "get": {
+    "operationId": "AdminController_dashboard",
+    "parameters": [
+     {
+      "name": "from",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Key figures for my stations; default: last 30 days",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/users": {
+   "get": {
+    "operationId": "AdminController_users",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     },
+     {
+      "name": "q",
+      "required": false,
+      "in": "query",
+      "description": "Phone, email or name",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Customers; an operator sees only those who charged at its stations",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/operators": {
+   "get": {
+    "operationId": "BackofficeController_operators",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Operators I work for",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/chargers": {
+   "get": {
+    "operationId": "BackofficeController_chargers",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "All my chargers, those needing attention first",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/chargers/{id}/key": {
+   "post": {
+    "operationId": "BackofficeController_newKey",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "New connection key; the old one stops working at the next connection",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/bookings": {
+   "get": {
+    "operationId": "BackofficeController_bookings",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Bookings at my stations",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/invoices": {
+   "get": {
+    "operationId": "BackofficeController_invoices",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Invoices and credit notes of my operators",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/reports": {
+   "get": {
+    "operationId": "BackofficeController_report",
+    "parameters": [
+     {
+      "name": "from",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     },
+     {
+      "name": "by",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "station",
+        "city",
+        "operator"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Sessions, energy, revenue and usage by station, city or operator; default: last 30 days",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payments": {
+   "get": {
+    "operationId": "BackofficeController_payments",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Payments into wallets",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/wallets": {
+   "get": {
+    "operationId": "BackofficeController_wallets",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Wallet balances",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/wallets/{id}/transactions": {
+   "get": {
+    "operationId": "BackofficeController_statement",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Statement of a wallet",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/connectors/{chargePointId}/{number}": {
+   "get": {
+    "operationId": "LookupController_byCode",
+    "parameters": [
+     {
+      "name": "chargePointId",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "number",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Connector behind a QR code",
+    "tags": [
+     "Lookup",
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/notifications": {
+   "get": {
+    "operationId": "LookupController_notifications",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My notifications",
+    "tags": [
+     "Lookup",
+     "Users"
+    ]
+   }
+  },
+  "/api/v1/notifications/read": {
+   "post": {
+    "operationId": "LookupController_read",
+    "parameters": [],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Mark all as read",
+    "tags": [
+     "Lookup",
+     "Users"
+    ]
+   }
+  },
+  "/api/v1/estimate": {
+   "get": {
+    "operationId": "EvController_estimate",
+    "parameters": [
+     {
+      "name": "connectorId",
+      "required": true,
+      "in": "query",
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "name": "vehicleId",
+      "required": true,
+      "in": "query",
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "name": "fromPercent",
+      "required": true,
+      "in": "query",
+      "description": "Battery now",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "toPercent",
+      "required": true,
+      "in": "query",
+      "description": "Battery wanted",
+      "schema": {
+       "example": 80,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "About how long charging takes and what it costs",
+    "tags": [
+     "Ev",
+     "Vehicles"
+    ]
+   }
+  },
+  "/api/v1/users/me/insights": {
+   "get": {
+    "operationId": "EvController_insights",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Energy, cost and distance per vehicle and month; default: the last 6 months",
+    "tags": [
+     "Ev",
+     "Vehicles"
+    ]
+   }
+  },
+  "/api/v1/stations/{id}/busy-hours": {
+   "get": {
+    "operationId": "EvController_busy",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "summary": "How busy each hour of the day usually is, in percent of the connectors; empty until there is enough history",
+    "tags": [
+     "Ev",
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/stations/{id}/alert": {
+   "post": {
+    "operationId": "EvController_alert",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Tell me when a connector that fits my car is free",
+    "tags": [
+     "Ev",
+     "Stations"
+    ]
+   },
+   "delete": {
+    "operationId": "EvController_noAlert",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "No longer tell me",
+    "tags": [
+     "Ev",
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/users/me/alerts": {
+   "get": {
+    "operationId": "EvController_alerts",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Stations I am waiting for",
+    "tags": [
+     "Ev",
+     "Stations"
+    ]
+   }
+  },
+  "/api/v1/wallet/promo": {
+   "post": {
+    "operationId": "EvController_promo",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PromoUse"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Use a promo code: credit for the wallet, once per customer",
+    "tags": [
+     "Ev",
+     "Wallet"
+    ]
+   }
+  },
+  "/api/v1/super-admin/promo-codes": {
+   "get": {
+    "operationId": "EvController_promos",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Promo codes and how often they were used",
+    "tags": [
+     "Ev",
+     "Super admin"
+    ]
+   },
+   "post": {
+    "operationId": "EvController_newPromo",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewPromo"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Create a promo code",
+    "tags": [
+     "Ev",
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/promo-codes/{code}": {
+   "patch": {
+    "operationId": "EvController_setPromo",
+    "parameters": [
+     {
+      "name": "code",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PromoUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Stop or resume a promo code",
+    "tags": [
+     "Ev",
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/admin/chargers/{id}/restart": {
+   "post": {
+    "operationId": "ControlController_restart",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Restart"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Restart a charger; refused while somebody is charging",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/connectors/{id}/unlock": {
+   "post": {
+    "operationId": "ControlController_unlock",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Release a stuck cable",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/connectors/{id}": {
+   "patch": {
+    "operationId": "ControlController_connector",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConnectorUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Take one connector out of service, or back; a running session goes on",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/stations/{id}/emergency-stop": {
+   "post": {
+    "operationId": "ControlController_emergency",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Reason"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Stop every session at a station and put all its chargers in maintenance",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/admin/bookings/{id}/cancel": {
+   "post": {
+    "operationId": "ControlController_cancel",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Reason"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Cancel a customer's booking; the customer is told why",
+    "tags": [
+     "Admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/control": {
+   "get": {
+    "operationId": "PlatformControlController_switches",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Switches for the whole platform",
+    "tags": [
+     "Super admin"
+    ]
+   },
+   "put": {
+    "operationId": "PlatformControlController_set",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Switches"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Pause new charging or top-ups, and show a notice in the app",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/messages": {
+   "post": {
+    "operationId": "PlatformControlController_broadcast",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Broadcast"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Message to every active customer, under Notifications in the app",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/operators/{id}": {
+   "patch": {
+    "operationId": "PlatformControlController_operator",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OperatorUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Suspend or restore an operator, change its commission or address",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/admin-permissions": {
+   "get": {
+    "operationId": "PlatformControlController_permissions",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "What an admin can be allowed to do",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/admins/{id}/permissions": {
+   "put": {
+    "operationId": "PlatformControlController_allow",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Allowed"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Choose what one admin may do; works at once",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/admins/{id}/password": {
+   "post": {
+    "operationId": "PlatformControlController_password",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewPassword"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Set a new password for an admin and end all their logins",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/users/{id}/logout": {
+   "post": {
+    "operationId": "PlatformControlController_logout",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "End all logins of a person, for example after a lost phone",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/wallets/{id}/adjust": {
+   "post": {
+    "operationId": "PlatformControlController_adjust",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "required": true,
+      "in": "header",
+      "description": "New random value per correction; repeat it when retrying",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Adjustment"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Correct a wallet balance; the customer sees amount and reason",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/users/{id}/status": {
+   "patch": {
+    "operationId": "SuperAdminController_status",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Status"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Suspend or restore anyone; suspending ends all their logins",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/admins": {
+   "get": {
+    "operationId": "SuperAdminController_admins",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Admins and their operators",
+    "tags": [
+     "Super admin"
+    ]
+   },
+   "post": {
+    "operationId": "SuperAdminController_createAdmin",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewAdmin"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Create an admin",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/admins/{id}/operators": {
+   "post": {
+    "operationId": "SuperAdminController_assign",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Assign"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Give an admin access to an operator",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/admins/{id}/operators/{operatorId}": {
+   "delete": {
+    "operationId": "SuperAdminController_unassign",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "operatorId",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Take that access away",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/operators": {
+   "get": {
+    "operationId": "SuperAdminController_operators",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Charging operators",
+    "tags": [
+     "Super admin"
+    ]
+   },
+   "post": {
+    "operationId": "SuperAdminController_createOperator",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewOperator"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add an operator",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/providers": {
+   "get": {
+    "operationId": "SuperAdminController_providers",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Charging networks and whether they are connected",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/settings": {
+   "get": {
+    "operationId": "SuperAdminController_settings",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Platform settings",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/settings/{key}": {
+   "put": {
+    "operationId": "SuperAdminController_set",
+    "parameters": [
+     {
+      "name": "key",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Setting"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change a setting",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  },
+  "/api/v1/super-admin/audit-logs": {
+   "get": {
+    "operationId": "SuperAdminController_logs",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 20,
+       "type": "number"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "example": 0,
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": ""
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Who did what",
+    "tags": [
+     "Super admin"
+    ]
+   }
+  }
+ },
+ "info": {
+  "title": "EV Platform API",
+  "description": "Amounts are paise (₹1 = 100), energy is Wh, times are ISO 8601.",
+  "version": "1",
+  "contact": {}
+ },
+ "tags": [],
+ "servers": [],
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "scheme": "bearer",
+    "bearerFormat": "JWT",
+    "type": "http"
+   }
+  },
+  "schemas": {
+   "OtpRequest": {
+    "type": "object",
+    "properties": {
+     "phone": {
+      "type": "string",
+      "example": "+919876543210"
+     }
+    },
+    "required": [
+     "phone"
+    ]
+   },
+   "OtpVerify": {
+    "type": "object",
+    "properties": {
+     "phone": {
+      "type": "string",
+      "example": "+919876543210"
+     },
+     "code": {
+      "type": "string",
+      "example": "123456"
+     }
+    },
+    "required": [
+     "phone",
+     "code"
+    ]
+   },
+   "AdminLogin": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "example": "admin@example.com"
+     },
+     "password": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "email",
+     "password"
+    ]
+   },
+   "RefreshRequest": {
+    "type": "object",
+    "properties": {
+     "refreshToken": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "refreshToken"
+    ]
+   },
+   "ProfileUpdate": {
+    "type": "object",
+    "properties": {
+     "fullName": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "gstin": {
+      "type": "string",
+      "example": "29ABCDE1234F1Z5"
+     }
+    }
+   },
+   "NewModel": {
+    "type": "object",
+    "properties": {
+     "brand": {
+      "type": "string",
+      "example": "Tata"
+     },
+     "name": {
+      "type": "string",
+      "example": "Curvv EV"
+     },
+     "connectorTypes": {
+      "example": [
+       "CCS2",
+       "TYPE2"
+      ],
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "batteryWh": {
+      "type": "number",
+      "example": 55000
+     },
+     "maxAcW": {
+      "type": "number"
+     },
+     "maxDcW": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "brand",
+     "name",
+     "connectorTypes"
+    ]
+   },
+   "NewVehicle": {
+    "type": "object",
+    "properties": {
+     "modelId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "registrationNumber": {
+      "type": "string",
+      "example": "KA01AB1234"
+     },
+     "isDefault": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "modelId",
+     "registrationNumber"
+    ]
+   },
+   "NewReview": {
+    "type": "object",
+    "properties": {
+     "rating": {
+      "type": "number"
+     },
+     "comment": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "rating"
+    ]
+   },
+   "NewStation": {
+    "type": "object",
+    "properties": {
+     "operatorId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "provider": {
+      "type": "string",
+      "example": "DIRECT_OCPP"
+     },
+     "name": {
+      "type": "string",
+      "example": "MG Road Hub"
+     },
+     "address": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string",
+      "example": "Bengaluru"
+     },
+     "pincode": {
+      "type": "string",
+      "example": "560001"
+     },
+     "latitude": {
+      "type": "number"
+     },
+     "longitude": {
+      "type": "number"
+     },
+     "access": {
+      "type": "string",
+      "enum": [
+       "PUBLIC",
+       "PRIVATE",
+       "FLEET"
+      ]
+     },
+     "openingHours": {
+      "type": "string"
+     },
+     "amenities": {
+      "example": [
+       "parking",
+       "washroom",
+       "cafe"
+      ],
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "operatorId",
+     "name",
+     "address",
+     "city",
+     "pincode",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "StationUpdate": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "openingHours": {
+      "type": "string"
+     },
+     "amenities": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "active": {
+      "type": "boolean"
+     }
+    }
+   },
+   "NewCharger": {
+    "type": "object",
+    "properties": {
+     "chargePointId": {
+      "type": "string",
+      "example": "VS-BLR-001",
+      "description": "The id the charger uses to connect"
+     },
+     "label": {
+      "type": "string",
+      "example": "Charger 1"
+     },
+     "vendor": {
+      "type": "string"
+     },
+     "model": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "chargePointId",
+     "label"
+    ]
+   },
+   "ChargerUpdate": {
+    "type": "object",
+    "properties": {
+     "maintenance": {
+      "type": "boolean"
+     },
+     "active": {
+      "type": "boolean"
+     }
+    }
+   },
+   "NewConnector": {
+    "type": "object",
+    "properties": {
+     "number": {
+      "type": "number"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "CCS2",
+       "CHADEMO",
+       "TYPE2",
+       "GBT",
+       "BHARAT_AC001",
+       "BHARAT_DC001",
+       "LECCS"
+      ]
+     },
+     "current": {
+      "type": "string",
+      "enum": [
+       "AC",
+       "DC"
+      ]
+     },
+     "maxPowerW": {
+      "type": "number",
+      "example": 60000
+     }
+    },
+    "required": [
+     "number",
+     "type",
+     "current",
+     "maxPowerW"
+    ]
+   },
+   "NewPrice": {
+    "type": "object",
+    "properties": {
+     "current": {
+      "type": "string",
+      "description": "Empty: every connector",
+      "enum": [
+       "AC",
+       "DC"
+      ]
+     },
+     "ratePaisePerKwh": {
+      "type": "number",
+      "example": 1800,
+      "description": "Paise per kWh, before GST"
+     },
+     "sessionFeePaise": {
+      "type": "number"
+     },
+     "gstBps": {
+      "type": "number",
+      "example": 1800,
+      "description": "GST in basis points: 1800 = 18%"
+     },
+     "fromMinute": {
+      "type": "number",
+      "example": 1320,
+      "description": "Price for part of the day: starts at this minute of the day, Indian time (1320 = 10 pm). Leave both out for the normal price"
+     },
+     "toMinute": {
+      "type": "number",
+      "example": 360,
+      "description": "Price for part of the day: ends at this minute (360 = 6 am)"
+     }
+    },
+    "required": [
+     "ratePaisePerKwh"
+    ]
+   },
+   "NewBooking": {
+    "type": "object",
+    "properties": {
+     "connectorId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "vehicleId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "startsAt": {
+      "type": "string",
+      "example": "2027-01-01T10:00:00+05:30",
+      "format": "date-time"
+     },
+     "minutes": {
+      "type": "number",
+      "example": 60
+     }
+    },
+    "required": [
+     "connectorId",
+     "vehicleId",
+     "startsAt",
+     "minutes"
+    ]
+   },
+   "StartSession": {
+    "type": "object",
+    "properties": {
+     "connectorId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "vehicleId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "energyLimitWh": {
+      "type": "number",
+      "example": 20000,
+      "description": "Stop after this much energy (Wh)"
+     },
+     "amountLimitPaise": {
+      "type": "number",
+      "example": 50000,
+      "description": "Stop before the bill passes this amount (paise, with GST)"
+     }
+    },
+    "required": [
+     "connectorId",
+     "vehicleId"
+    ]
+   },
+   "Resolve": {
+    "type": "object",
+    "properties": {
+     "energyWh": {
+      "type": "number",
+      "description": "Energy to bill (Wh); 0 cancels without charge"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "energyWh",
+     "reason"
+    ]
+   },
+   "TopUp": {
+    "type": "object",
+    "properties": {
+     "amountPaise": {
+      "type": "number",
+      "example": 50000,
+      "description": "Paise"
+     },
+     "gateway": {
+      "type": "string",
+      "example": "RAZORPAY"
+     }
+    },
+    "required": [
+     "amountPaise",
+     "gateway"
+    ]
+   },
+   "Verify": {
+    "type": "object",
+    "properties": {
+     "paymentId": {
+      "type": "string"
+     },
+     "signature": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "paymentId",
+     "signature"
+    ]
+   },
+   "NewTicket": {
+    "type": "object",
+    "properties": {
+     "category": {
+      "type": "string",
+      "enum": [
+       "CHARGING",
+       "STATION",
+       "PAYMENT",
+       "REFUND",
+       "ACCOUNT",
+       "OTHER"
+      ]
+     },
+     "subject": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "sessionId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "stationId": {
+      "type": "string",
+      "description": "Problem at a station; its operator receives the ticket",
+      "format": "uuid"
+     }
+    },
+    "required": [
+     "category",
+     "subject",
+     "message"
+    ]
+   },
+   "Message": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "string"
+     },
+     "internal": {
+      "type": "boolean",
+      "description": "Staff only: hidden from the customer"
+     }
+    },
+    "required": [
+     "body"
+    ]
+   },
+   "TicketUpdate": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "OPEN",
+       "IN_PROGRESS",
+       "RESOLVED",
+       "CLOSED"
+      ]
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "LOW",
+       "NORMAL",
+       "HIGH",
+       "URGENT"
+      ]
+     },
+     "assignedTo": {
+      "type": "string",
+      "format": "uuid"
+     }
+    }
+   },
+   "NewRefund": {
+    "type": "object",
+    "properties": {
+     "sessionId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "amountPaise": {
+      "type": "number"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "sessionId",
+     "amountPaise",
+     "reason"
+    ]
+   },
+   "Decision": {
+    "type": "object",
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "APPROVED",
+       "REJECTED"
+      ]
+     }
+    },
+    "required": [
+     "decision"
+    ]
+   },
+   "PromoUse": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "example": "WELCOME100"
+     }
+    },
+    "required": [
+     "code"
+    ]
+   },
+   "NewPromo": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "example": "WELCOME100"
+     },
+     "amountPaise": {
+      "type": "number",
+      "example": 10000,
+      "description": "Wallet credit in paise"
+     },
+     "validUntil": {
+      "type": "string",
+      "example": "2027-03-31T23:59:59+05:30",
+      "format": "date-time"
+     },
+     "maxUses": {
+      "type": "number",
+      "example": 1000,
+      "description": "How many customers may use it"
+     }
+    },
+    "required": [
+     "code",
+     "amountPaise",
+     "validUntil",
+     "maxUses"
+    ]
+   },
+   "PromoUpdate": {
+    "type": "object",
+    "properties": {
+     "active": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "active"
+    ]
+   },
+   "Restart": {
+    "type": "object",
+    "properties": {
+     "hard": {
+      "type": "boolean",
+      "description": "true: at once, like cutting the power. Default: the charger finishes its work first"
+     }
+    }
+   },
+   "ConnectorUpdate": {
+    "type": "object",
+    "properties": {
+     "outOfService": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "outOfService"
+    ]
+   },
+   "Reason": {
+    "type": "object",
+    "properties": {
+     "reason": {
+      "type": "string",
+      "example": "The charger is being repaired"
+     }
+    },
+    "required": [
+     "reason"
+    ]
+   },
+   "Switches": {
+    "type": "object",
+    "properties": {
+     "chargingPaused": {
+      "type": "boolean",
+      "description": "Nobody can start charging; running sessions go on"
+     },
+     "topupsPaused": {
+      "type": "boolean",
+      "description": "Nobody can add money"
+     },
+     "notice": {
+      "type": "string",
+      "description": "Shown at the top of the app; empty: nothing"
+     }
+    },
+    "required": [
+     "chargingPaused",
+     "topupsPaused"
+    ]
+   },
+   "Broadcast": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "body"
+    ]
+   },
+   "OperatorUpdate": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "SUSPENDED: its stations disappear from the app; running sessions finish",
+      "enum": [
+       "ACTIVE",
+       "SUSPENDED"
+      ]
+     },
+     "commissionBps": {
+      "type": "number",
+      "example": 1000,
+      "description": "Basis points; for new sessions"
+     },
+     "legalName": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     }
+    }
+   },
+   "Allowed": {
+    "type": "object",
+    "properties": {
+     "permissions": {
+      "example": [
+       "station.manage",
+       "session.view"
+      ],
+      "description": "Everything this admin may do",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "permissions"
+    ]
+   },
+   "NewPassword": {
+    "type": "object",
+    "properties": {
+     "password": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "password"
+    ]
+   },
+   "Adjustment": {
+    "type": "object",
+    "properties": {
+     "amountPaise": {
+      "type": "number",
+      "example": 5000,
+      "description": "Paise; negative takes money away"
+     },
+     "reason": {
+      "type": "string",
+      "example": "Goodwill for a broken charger"
+     }
+    },
+    "required": [
+     "amountPaise",
+     "reason"
+    ]
+   },
+   "Status": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ACTIVE",
+       "SUSPENDED"
+      ]
+     }
+    },
+    "required": [
+     "status"
+    ]
+   },
+   "NewAdmin": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string"
+     },
+     "password": {
+      "type": "string"
+     },
+     "fullName": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "email",
+     "password",
+     "fullName"
+    ]
+   },
+   "Assign": {
+    "type": "object",
+    "properties": {
+     "operatorId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "required": [
+     "operatorId"
+    ]
+   },
+   "NewOperator": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "example": "VSB",
+      "description": "Prefix of its invoice numbers"
+     },
+     "legalName": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "gstin": {
+      "type": "string",
+      "example": "29ABCDE1234F1Z5"
+     },
+     "stateCode": {
+      "type": "string",
+      "example": "29",
+      "description": "GST state code"
+     },
+     "commissionBps": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "code",
+     "legalName",
+     "address",
+     "stateCode"
+    ]
+   },
+   "Setting": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,130 @@
+/** Runs after app.spec: it handles the refund and the ticket that the customer created there. */
+import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { button, done, modal, PORTAL, portalLogIn as logIn } from './shared.mjs';
+
+const pick = async (page, select, text) => { await select.click(); await page.locator('.ant-select-item-option:visible', { hasText: text }).first().click(); };
+const fill = async (root, values) => { for (const [k, v] of Object.entries(values)) await root.locator(`#${k}`).fill(v); };
+
+test('super admin, then an operator who sees only the own business', async ({ browser }) => {
+  const page = await browser.newPage();
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('Failed to load resource')) problems.push(m.text()); });
+  await logIn(page, process.env.ADMIN_EMAIL, 'wrong password');
+  await expect(page.getByText('Wrong email or password')).toBeVisible();
+  await page.locator('#password').fill(process.env.ADMIN_PASSWORD);
+  await page.locator('button[type=submit]').click();
+  await expect(page.getByText('Revenue per day')).toBeVisible();
+  for (const path of ['reports', 'sessions', 'stations', 'chargers', 'bookings', 'invoices', 'refunds', 'payments', 'wallets', 'promo-codes', 'users', 'support', 'admins', 'operators', 'networks', 'vehicles', 'settings', 'audit']) {
+    await page.goto(`${PORTAL}/${path}`);
+    await expect(page.locator('h2')).toBeVisible();
+    await expect(page.locator('.ant-table-tbody tr.ant-table-row, .ant-table-placeholder, .panel').first(), path).toBeVisible();
+    await expect(page.locator('.ant-spin-spinning, .ant-alert-error'), path).toHaveCount(0);
+  }
+
+  await page.goto(`${PORTAL}/refunds`);
+  await button(page, 'Approve').click();
+  await button(page.locator('.ant-popover:visible'), 'Approve').click();
+  await done(page, 'Refund approved');
+  await page.goto(`${PORTAL}/support`);
+  await page.locator('tr.clickable').first().click();
+  await page.locator('#body').fill('We will send a technician today.');
+  await button(page, 'Send').click();
+  await done(page, 'Reply sent');
+  await page.goto(`${PORTAL}/sessions`);
+  await page.locator('tr.clickable').first().click();
+  await expect(page.locator('.ant-timeline-item').first()).toBeVisible();
+  await page.goto(`${PORTAL}/invoices`);
+  const download = page.waitForEvent('download');
+  await button(page, 'Download PDF').click();
+  expect(readFileSync(await (await download).path()).subarray(0, 5).toString()).toBe('%PDF-');
+
+  await page.goto(`${PORTAL}/operators`);
+  await button(page, 'Add operator').click();
+  await fill(modal(page), { legalName: 'Coastal Charge LLP', address: 'Marine Drive, Mumbai', code: 'CCL', stateCode: '29', gstin: '27ABCDE1234F1Z5' });
+  await button(modal(page), 'Add operator').click();
+  await done(page, 'belongs to another state');
+  await modal(page).locator('#stateCode').fill('27');
+  await button(modal(page), 'Add operator').click();
+  await done(page, 'Operator added');
+  await page.goto(`${PORTAL}/admins`);
+  await button(page, 'Add admin').click();
+  await fill(modal(page), { fullName: 'Nadia Kapoor', email: 'nadia@example.com', password: 'a long first password' });
+  await button(modal(page), 'Add admin').click();
+  await done(page, 'Admin added');
+  await expect(page.locator('.ant-modal:visible')).toHaveCount(0);
+  await button(page, 'Assign operator').click();
+  await pick(page, modal(page).locator('.ant-select').first(), 'Coastal');
+  await button(modal(page), 'Assign operator').click();
+  await done(page, 'Operator assigned');
+  await page.goto(`${PORTAL}/promo-codes`);
+  await expect(page.getByText('WELCOME100')).toBeVisible();
+  await expect(page.getByText('1 of 1000')).toBeVisible();
+  await button(page, 'Add promo code').click();
+  await modal(page).locator('#code').fill('diwali50');
+  await modal(page).locator('#until').click();
+  await page.locator('.ant-picker-dropdown:visible .ant-picker-header-super-next-btn').click();
+  await page.locator('.ant-picker-dropdown:visible .ant-picker-cell-in-view').first().click();
+  await button(modal(page), 'Add promo code').click();
+  await done(page, 'Promo code added');
+  await page.getByRole('row', { name: /DIWALI50/ }).getByRole('button', { name: 'Stop' }).click();
+  await done(page, 'Promo code stopped');
+  await page.goto(`${PORTAL}/support`);
+  await expect(page.getByRole('row', { name: /Demo Hub Connaught Place/ })).toBeVisible();
+  expect(problems).toEqual([]);
+
+  const op = await (await browser.newContext()).newPage();
+  await logIn(op, 'nadia@example.com', 'a long first password');
+  await expect(op.locator('.ant-menu-item', { hasText: 'Stations' })).toBeVisible();
+  await expect(op.locator('.ant-menu-item', { hasText: 'Audit log' })).toHaveCount(0);
+  await op.goto(`${PORTAL}/admins`);
+  await expect(op).toHaveURL(`${PORTAL}/`);
+  await op.goto(`${PORTAL}/stations`);
+  await expect(op.getByText('No stations yet')).toBeVisible(); // the demo stations belong to someone else
+  await button(op, 'Add station').click();
+  await pick(op, modal(op).locator('.ant-select').first(), 'Coastal');
+  await fill(modal(op), { name: 'Bandra Reclamation', address: 'KC Marg', city: 'Mumbai', pincode: '400050', latitude: '19.0510', longitude: '72.8190' });
+  await button(modal(op), 'Add station').click();
+  await done(op, 'Station added');
+  await button(op, 'Set price').click();
+  await modal(op).locator('#rate').fill('21.5');
+  await button(modal(op), 'Set price').click();
+  await done(op, 'Price set');
+  await expect(op.locator('.ant-modal:visible')).toHaveCount(0);
+  await button(op, 'Set price').click();
+  await modal(op).locator('#rate').fill('14');
+  await modal(op).locator('#from').pressSequentially('11 pm');
+  await op.keyboard.press('Enter');
+  await button(modal(op), 'Set price').click();
+  await expect(op.getByText('Choose both times, or none')).toBeVisible();
+  await modal(op).locator('#to').pressSequentially('6 am');
+  await op.keyboard.press('Enter');
+  await button(modal(op), 'Set price').click();
+  await expect(op.getByText('11 pm to 6 am')).toBeVisible();
+  await button(op, 'End price').click();
+  await button(op.locator('.ant-popover:visible'), 'End price').click();
+  await done(op, 'Price ended');
+  await button(op, 'Add charger').click();
+  await fill(modal(op), { label: 'Charger 1', chargePointId: 'CCL-BOM-001' });
+  await button(modal(op), 'Add charger').click();
+  await button(op, 'I have saved the key').click();
+  await button(op, 'Add connector').click();
+  await modal(op).locator('#kw').fill('120');
+  await button(modal(op), 'Add connector').click();
+  await done(op, 'Connector added');
+  await button(op, 'Show QR code').click();
+  await expect(op.locator('.ant-qrcode')).toBeVisible();
+  await op.screenshot({ path: 'test-results/qr.png' });
+  await op.setViewportSize({ width: 390, height: 844 });
+  await op.goto(PORTAL);
+  await expect(op.getByText('Revenue per day')).toBeVisible();
+  await op.screenshot({ path: 'test-results/portal-phone.png' });
+});
+
+test('the demo operator sees the demo stations', async ({ page }) => {
+  await logIn(page, process.env.TEST_OPERATOR_EMAIL, process.env.TEST_OPERATOR_PASSWORD);
+  await expect(page.getByText('Revenue per day')).toBeVisible();
+  await page.goto(`${PORTAL}/stations`);
+  await expect(page.locator('.ant-table-tbody tr.ant-table-row')).toHaveCount(3);
+});

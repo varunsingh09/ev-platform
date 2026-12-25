@@ -1,0 +1,15 @@
+{
+  "name": "ev-platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "quickstart": "npm run setup && npm start",
+    "setup": "node scripts/setup.mjs",
+    "db:create": "node scripts/db-create.mjs",
+    "start": "node --env-file=.env scripts/start.mjs",
+    "test": "npm --prefix backend test && npm --prefix e2e test"
+  }
+}
